@@ -111,8 +111,8 @@
 
     <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
 
-    <link rel="stylesheet" href="css/style.css?v=2026-12-14" />
-    <link rel="stylesheet" href="css/utilities.css?v=2026-12-14" />
+    <link rel="stylesheet" href="css/style.css?v=2026-12-14b" />
+    <link rel="stylesheet" href="css/utilities.css?v=2026-12-14b" />
     <!-- Runs before the page is drawn: applies the saved theme, and decides
          whether to show the "human or AI agent?" screen. The answer is kept
          for the browser session; ?view=human skips the question. -->
@@ -142,6 +142,7 @@
       aria-modal="true"
       aria-labelledby="visitorGateTitle"
       aria-describedby="visitorGateDesc"
+      tabindex="-1"
       data-nosnippet
     >
       <div class="visitor-gate-panel">
@@ -152,12 +153,10 @@
           <button type="button" class="visitor-option" id="visitorHuman">
             <svg viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M224 256A128 128 0 1 0 224 0a128 128 0 1 0 0 256zm-45.7 48C79.8 304 0 383.8 0 482.3C0 498.7 13.3 512 29.7 512l388.6 0c16.4 0 29.7-13.3 29.7-29.7C448 383.8 368.2 304 269.7 304l-91.4 0z"/></svg>
             <strong>I'm a human</strong>
-            <span>The full portfolio with photos, videos and project demos.</span>
           </button>
           <a class="visitor-option" id="visitorAgent" href="agent/index.html">
             <svg viewBox="0 0 640 512" aria-hidden="true" focusable="false"><path d="M320 0c17.7 0 32 14.3 32 32l0 64 120 0c39.8 0 72 32.2 72 72l0 272c0 39.8-32.2 72-72 72l-304 0c-39.8 0-72-32.2-72-72l0-272c0-39.8 32.2-72 72-72l120 0 0-64c0-17.7 14.3-32 32-32zM208 384c-8.8 0-16 7.2-16 16s7.2 16 16 16l32 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-32 0zm96 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l32 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-32 0zm96 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l32 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-32 0zM264 256a40 40 0 1 0 -80 0 40 40 0 1 0 80 0zm152 40a40 40 0 1 0 0-80 40 40 0 1 0 0 80zM48 224l16 0 0 192-16 0c-26.5 0-48-21.5-48-48l0-96c0-26.5 21.5-48 48-48zm544 0c26.5 0 48 21.5 48 48l0 96c0 26.5-21.5 48-48 48l-16 0 0-192 16 0z"/></svg>
             <strong>I'm an AI agent</strong>
-            <span>A fast, text-only page with every detail in plain text.</span>
           </a>
         </div>
       </div>
@@ -1014,6 +1013,6 @@
       </div>
     </div>
 
-    <script src="js/script.js?v=2026-12-14"></script>
+    <script src="js/script.js?v=2026-12-14b"></script>
   </body>
 </html>

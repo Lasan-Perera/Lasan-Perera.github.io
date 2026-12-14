@@ -1452,13 +1452,15 @@ button.nav-link {
 }
 
 .visitor-option strong {
-  font-size: 1.1rem;
+  font-size: 1.15rem;
 }
 
-.visitor-option span {
-  font-size: 0.9rem;
-  color: var(--text-muted);
+/* The panel takes focus on arrival (so keyboard and screen-reader users
+   start inside it) without drawing a ring that makes one option look chosen. */
+.visitor-gate:focus {
+  outline: none;
 }
+
 
 @media (max-width: 560px) {
   .visitor-gate h2 {

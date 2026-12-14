@@ -172,10 +172,8 @@ function chooseHuman() {
 
 if (gateOpen) {
   setPageInert(true);
-  if (visitorHuman) {
-    visitorHuman.addEventListener("click", chooseHuman);
-    visitorHuman.focus();
-  }
+  if (visitorHuman) visitorHuman.addEventListener("click", chooseHuman);
+  visitorGate.focus();
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") chooseHuman();
   });
