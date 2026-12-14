@@ -34,13 +34,135 @@
     />
     <meta name="twitter:image" content="https://lasan-perera.github.io/assets/og-preview.jpg" />
 
+    <link rel="canonical" href="https://lasan-perera.github.io/" />
+    <!-- ===== For AI assistants: plain-text version of this page ===== -->
+    <!-- Keep llms.txt in sync when you change projects, experience or awards. -->
+    <link rel="alternate" type="text/markdown" href="/llms.txt" title="Plain-text portfolio for AI assistants" />
+    <!-- ===== Structured data: tells Google and AI who this page is about ===== -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://lasan-perera.github.io/#person",
+            "name": "Lasan Perera",
+            "url": "https://lasan-perera.github.io/",
+            "image": "https://lasan-perera.github.io/assets/profile-image.jpg",
+            "jobTitle": "Electronics & R&D Engineer",
+            "description": "Electronic and Telecommunication Engineering undergraduate at the University of Moratuwa, building robots, embedded systems and custom hardware.",
+            "email": "mailto:lasanperera.lsp@gmail.com",
+            "telephone": "+94776512644",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Colombo",
+              "addressCountry": "LK"
+            },
+            "worksFor": {
+              "@type": "Organization",
+              "name": "RYSERA Innovations"
+            },
+            "alumniOf": [
+              { "@type": "CollegeOrUniversity", "name": "University of Moratuwa" },
+              { "@type": "HighSchool", "name": "Ananda College, Colombo" }
+            ],
+            "knowsAbout": [
+              "Robotics",
+              "Embedded systems",
+              "PCB design",
+              "Control systems",
+              "ROS 2",
+              "STM32",
+              "ESP32",
+              "Computer vision",
+              "Machine learning",
+              "Altium Designer",
+              "SolidWorks"
+            ],
+            "award": [
+              "Champions, Sri Lanka Robotics Challenge 2026",
+              "Champions, MazeMaster 2026 Micromouse",
+              "1st Runner-up, InnovMind 2026 Micromouse",
+              "2nd Runner-up, MicroMaze 2.0 Micromouse",
+              "2nd Runner-up, RoboFest 2025 Micromouse"
+            ],
+            "sameAs": [
+              "https://github.com/Lasan-Perera",
+              "https://www.linkedin.com/in/lasan-perera-0881a3280/"
+            ]
+          },
+          {
+            "@type": "ScholarlyArticle",
+            "headline": "Reproducible Vision-Guided 6-DoF Robotic Manipulator with a Mixed Stepper-Driver Architecture and Browser-Native Control",
+            "author": [
+              { "@id": "https://lasan-perera.github.io/#person" },
+              { "@type": "Person", "name": "Deneth Priyadarshana" },
+              { "@type": "Person", "name": "Dulana Pitiwaduge" },
+              { "@type": "Person", "name": "Isitha Dinujaya" },
+              { "@type": "Person", "name": "Mokshan Colambage" }
+            ],
+            "datePublished": "2026-08",
+            "url": "https://arxiv.org/abs/2608.22799",
+            "sameAs": "https://doi.org/10.48550/arXiv.2608.22799"
+          }
+        ]
+      }
+    </script>
+
     <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
 
-    <link rel="stylesheet" href="css/style.css?v=2026-11-15" />
-    <link rel="stylesheet" href="css/utilities.css?v=2026-11-15" />
+    <link rel="stylesheet" href="css/style.css?v=2026-12-14" />
+    <link rel="stylesheet" href="css/utilities.css?v=2026-12-14" />
+    <!-- Runs before the page is drawn: applies the saved theme, and decides
+         whether to show the "human or AI agent?" screen. The answer is kept
+         for the browser session; ?view=human skips the question. -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var visitor = null;
+        try {
+          var theme = localStorage.getItem("theme");
+          if (theme) root.setAttribute("data-theme", theme);
+          if (/[?&]view=human(&|$)/.test(location.search)) sessionStorage.setItem("visitor", "human");
+          visitor = sessionStorage.getItem("visitor");
+        } catch (e) {}
+        if (visitor !== "human") root.classList.add("gate-open");
+      })();
+    </script>
   </head>
 
   <body>
+    <!-- ===================== VISITOR CHOICE: HUMAN OR AI AGENT ===================== -->
+    <!-- Shown on arrival (see the script in <head>). "Human" reveals this page;
+         "AI agent" is a plain link to the text-only page in agent/. -->
+    <div
+      class="visitor-gate"
+      id="visitorGate"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="visitorGateTitle"
+      aria-describedby="visitorGateDesc"
+      data-nosnippet
+    >
+      <div class="visitor-gate-panel">
+        <img class="visitor-gate-logo" src="assets/logo.svg" alt="" />
+        <h2 id="visitorGateTitle">Who's visiting?</h2>
+        <p id="visitorGateDesc">Pick the version of Lasan Perera's portfolio that suits you.</p>
+        <div class="visitor-gate-options">
+          <button type="button" class="visitor-option" id="visitorHuman">
+            <svg viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M224 256A128 128 0 1 0 224 0a128 128 0 1 0 0 256zm-45.7 48C79.8 304 0 383.8 0 482.3C0 498.7 13.3 512 29.7 512l388.6 0c16.4 0 29.7-13.3 29.7-29.7C448 383.8 368.2 304 269.7 304l-91.4 0z"/></svg>
+            <strong>I'm a human</strong>
+            <span>The full portfolio with photos, videos and project demos.</span>
+          </button>
+          <a class="visitor-option" id="visitorAgent" href="agent/index.html">
+            <svg viewBox="0 0 640 512" aria-hidden="true" focusable="false"><path d="M320 0c17.7 0 32 14.3 32 32l0 64 120 0c39.8 0 72 32.2 72 72l0 272c0 39.8-32.2 72-72 72l-304 0c-39.8 0-72-32.2-72-72l0-272c0-39.8 32.2-72 72-72l120 0 0-64c0-17.7 14.3-32 32-32zM208 384c-8.8 0-16 7.2-16 16s7.2 16 16 16l32 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-32 0zm96 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l32 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-32 0zm96 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l32 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-32 0zM264 256a40 40 0 1 0 -80 0 40 40 0 1 0 80 0zm152 40a40 40 0 1 0 0-80 40 40 0 1 0 0 80zM48 224l16 0 0 192-16 0c-26.5 0-48-21.5-48-48l0-96c0-26.5 21.5-48 48-48zm544 0c26.5 0 48 21.5 48 48l0 96c0 26.5-21.5 48-48 48l-16 0 0-192 16 0z"/></svg>
+            <strong>I'm an AI agent</strong>
+            <span>A fast, text-only page with every detail in plain text.</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
     <div class="scroll-progress" id="scrollProgress"></div>
 
     <header id="hero">
@@ -815,6 +937,7 @@
 
         <p>Colombo, Sri Lanka</p>
         <p>Copyright &copy; Lasan Perera <span id="datee"></span>, All rights reserved</p>
+        <p><a class="agent-link" href="agent/index.html">Text-only version for AI agents</a></p>
       </div>
     </footer>
 
@@ -891,6 +1014,6 @@
       </div>
     </div>
 
-    <script src="js/script.js?v=2026-11-15"></script>
+    <script src="js/script.js?v=2026-12-14"></script>
   </body>
 </html>

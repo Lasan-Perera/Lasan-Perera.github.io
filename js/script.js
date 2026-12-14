@@ -131,6 +131,56 @@ document.querySelectorAll(".copy-btn").forEach((btn) => {
 document.documentElement.classList.add("js-enabled");
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/* ---------- Visitor choice: human or AI agent ----------
+   The inline script in <head> adds .gate-open to <html> when this visitor
+   hasn't chosen yet. "I'm a human" fades the screen out and reveals the site;
+   "I'm an AI agent" is an ordinary link to agent/, so it needs no code here.
+   Intro animations (avatar, counters, reveals) wait via afterGate() so they
+   don't play unseen behind the screen. */
+const visitorGate = document.querySelector("#visitorGate");
+const visitorHuman = document.querySelector("#visitorHuman");
+const gateCallbacks = [];
+let gateOpen = document.documentElement.classList.contains("gate-open") && !!visitorGate;
+
+function afterGate(fn) {
+  if (gateOpen) gateCallbacks.push(fn);
+  else fn();
+}
+
+function setPageInert(inert) {
+  Array.from(document.body.children).forEach((el) => {
+    if (el !== visitorGate) el.inert = inert;
+  });
+}
+
+function chooseHuman() {
+  if (!gateOpen) return;
+  try {
+    sessionStorage.setItem("visitor", "human");
+  } catch {
+    /* storage blocked — they'll just be asked again next visit */
+  }
+  visitorGate.classList.add("leaving");
+  setTimeout(() => {
+    document.documentElement.classList.remove("gate-open");
+    visitorGate.classList.remove("leaving");
+    setPageInert(false);
+    gateOpen = false;
+    gateCallbacks.splice(0).forEach((fn) => fn());
+  }, prefersReducedMotion ? 0 : 350);
+}
+
+if (gateOpen) {
+  setPageInert(true);
+  if (visitorHuman) {
+    visitorHuman.addEventListener("click", chooseHuman);
+    visitorHuman.focus();
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") chooseHuman();
+  });
+}
+
 /* ---------- 4. Honeycomb profile picture ---------- */
 function buildHexAvatar(container, size, radius) {
   const imgSrc = container.dataset.src;
@@ -221,7 +271,7 @@ function buildHexAvatar(container, size, radius) {
       { threshold: 0.3 }
     );
 
-    avatarObserver.observe(container);
+    afterGate(() => avatarObserver.observe(container));
 
     // Click (or Enter/Space) replays the assemble animation
     function replay() {
@@ -302,7 +352,7 @@ if (prefersReducedMotion || !("IntersectionObserver" in window)) {
     { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
   );
 
-  document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+  afterGate(() => document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el)));
 }
 
 /* ---------- 6. Animated stat counters ---------- */
@@ -344,9 +394,9 @@ if (statEls.length && "IntersectionObserver" in window) {
     { threshold: 0.5 }
   );
 
-  statEls.forEach((el) => statObserver.observe(el));
+  afterGate(() => statEls.forEach((el) => statObserver.observe(el)));
 } else {
-  statEls.forEach((el) => animateCount(el));
+  afterGate(() => statEls.forEach((el) => animateCount(el)));
 }
 
 /* ---------- Bonus: project image + details lightbox ---------- */

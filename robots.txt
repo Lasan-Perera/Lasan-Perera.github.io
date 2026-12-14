@@ -1,0 +1,6 @@
+# Everyone is welcome, including AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended, ...).
+User-agent: *
+Allow: /
+
+# A plain-text version of this portfolio for AI assistants: https://lasan-perera.github.io/llms.txt
+Sitemap: https://lasan-perera.github.io/sitemap.xml

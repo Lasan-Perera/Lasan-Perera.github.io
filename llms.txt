@@ -1,0 +1,208 @@
+# Lasan Perera
+
+> Electronic and Telecommunication Engineering undergraduate at the University of Moratuwa, Sri Lanka (CGPA 3.99/4.00), and part-time Electronics & R&D Engineer at RYSERA Innovations. Designs PCBs, writes embedded firmware and tunes control systems — from industrial robotic arms and quadruped robots to medical IoT devices. Two-time robotics competition champion (Sri Lanka Robotics Challenge 2026, MazeMaster 2026). Based in Colombo, Sri Lanka.
+
+This file is a plain-text version of the portfolio at https://lasan-perera.github.io/ for AI assistants and other automated readers. It contains the same information as the website, including the detailed project write-ups that the site only shows in pop-ups.
+
+## Contact
+
+- Email: lasanperera.lsp@gmail.com
+- Phone: +94 77 651 2644
+- GitHub: https://github.com/Lasan-Perera
+- LinkedIn: https://www.linkedin.com/in/lasan-perera-0881a3280/
+- CV: available on request via https://drive.google.com/drive/folders/1Ymga7hlaFBc_zIdWAg1t7U9cVGfKMYWj (click "Request access")
+- Location: Colombo, Sri Lanka
+
+## Focus areas
+
+Robotics and automation, embedded systems, PCB design, control systems, computer vision, machine learning, autonomous systems.
+
+## Skills
+
+- Languages: Python, C, C++
+- Frameworks & platforms: ROS 2, Webots, Gazebo, STM32CubeIDE, ESP-IDF, Arduino
+- Tools & software: Altium Designer, SolidWorks, Fusion 360, MATLAB / Simscape, Git / GitHub
+- Hardware: STM32 (F411, H743), ESP32 / ESP32-S3, Jetson Orin NX, stepper and DC motor drivers, IMUs, encoders, analog op-amp circuit design, multi-layer PCB design
+
+## Experience
+
+### Electronics & R&D Engineer — RYSERA Innovations (Part time, Dec 2025 – present)
+
+Hardware and autonomy R&D across aerial and ground robot platforms, alongside STEM robotics education.
+
+- Socially-Aware Quadruped Navigation (in collaboration with WSO2, ongoing): owned the gesture recognition layer end to end — a RealSense-driven MediaPipe landmark pipeline feeding a RandomForest classifier (macro F1 0.864 across 71 subjects) that publishes semantic intent to an Interval Type-2 Fuzzy Logic controller, containerised in Docker.
+- Autonomous Drone Platform: flight control electronics, sensor integration and onboard navigation software.
+- STEM Robotics Programme: course material and hands-on lab exercises for robotics and embedded systems sessions.
+
+### Teaching Assistant — Mathscriber (Part time, Aug 2023 – Mar 2025)
+
+Tutored students in advanced mathematics, problem-solving techniques and exam strategies.
+
+## Education
+
+- B.Sc. Eng. (Hons.) in Electronic & Telecommunication Engineering — University of Moratuwa (Aug 2024 – present). Cumulative GPA 3.99/4.00. Dean's List in semesters 1, 2, 3 and 4.
+- GCE Advanced Level, Physical Science — Ananda College, Colombo (2009 – 2023). Four A passes; ranked 11th in Sri Lanka out of 40,000+ candidates (z-score +2.9037).
+
+Online courses: ROS 2 — Udemy (Jan 2026); Mobile Sensing and Robotics — University of Freiburg (Feb 2026); Machine Learning Specialization — DeepLearning.AI (Mar 2025).
+
+## Publications
+
+### Reproducible Vision-Guided 6-DoF Robotic Manipulator with a Mixed Stepper-Driver Architecture and Browser-Native Control
+
+- Authors: Lasan Perera (first author), Deneth Priyadarshana, Dulana Pitiwaduge, Isitha Dinujaya, Mokshan Colambage — Dept. of Electronic & Telecommunication Engineering, University of Moratuwa
+- Preprint, arXiv:2608.22799 [cs.RO], Aug 2026. DOI: 10.48550/arXiv.2608.22799
+- Summary: the NeuralNexus Arm — an open, low-cost design in which a single STM32H743 drives onboard TMC2209 drivers on the wrist joints and external CL57T and DM542 drivers on the high-torque proximal joints.
+- Paper: https://arxiv.org/abs/2608.22799
+- Design files & CAD: https://github.com/Lasan-Perera/6-dof-arm-neuralnexus/releases/tag/v1.0
+- Firmware: https://github.com/Lasan-Perera/neuralnexusarm-codebase
+- Demo video: https://youtube.com/shorts/Jsz-jFdT3wY
+
+## Projects
+
+### Engagement-Aware Gesture Control — Quadruped Robot (Research, University of Moratuwa × WSO2, ongoing)
+
+Stack: Unitree Go2 EDU, ROS 2 + Docker, Jetson Orin NX, RealSense D435i + LiDAR, YOLOv8, MediaPipe, Interval Type-2 Fuzzy Logic.
+
+Gesture control for a Unitree Go2 that only obeys the person actually engaging with it, not a bystander waving in a crowd.
+
+- Solves the crowd problem: gesture pipelines classify the hand but never ask whose hand it is, so a bystander waving at a friend can stop or start the robot.
+- YOLOv8 finds people, LiDAR places each one in 3D and a Kalman tracker keeps their ID, speed and uncertainty; distance holds to ~0.3 m against RealSense depth.
+- MediaPipe hand landmarks feed an 18-class gesture classifier — 0.864 macro-F1 (±0.018) on 71 unseen people at ~18 fps, with a 10-frame vote to remove flicker.
+- Two fuzzy layers per person: engagement from distance, approach speed and gaze, then a decision from engagement and gesture confidence. Tracker uncertainty sets the width of each Type-2 band.
+- Safety-biased STOP threshold (0.91 recall); the robot auto-stops if no hand is seen for 0.5 s. Commands reach /cmd_vel only from an engaged person.
+- Research poster: https://lasan-perera.github.io/assets/project/robodog-poster.pdf
+
+### 6-DOF Robotic Arm — NeuralNexus Arm (Published, arXiv 2026)
+
+Stack: STM32H743, SolidWorks, Altium Designer, MATLAB / Simscape, Web Serial API, AS5047P encoders.
+
+- Tiered motor strategy: NEMA 23/24 with closed-loop CL57T/DM542 drivers on the high-torque base joints, NEMA 17 with silent TMC2209 drivers on the wrist.
+- A single command drives the physical arm and a Simscape Multibody digital twin simultaneously, in sync, in real time.
+- AS5047P absolute encoders on all six joints close the loop over SPI; a 2 kHz control loop runs on the STM32H743 at 420 MHz.
+- Browser-native control panel built on the Web Serial API — no drivers or desktop app required.
+- Inverse kinematics simulation in MATLAB for end-effector positioning across the full workspace.
+- Code: https://github.com/Lasan-Perera/6_DoF_Arm-NeuralNexus
+
+### 6-DOF Manipulator — Pick-and-Place Simulation
+
+Stack: ROS 2, Gazebo, ros2_control, Python / NumPy, Robotiq 2F-85, Moondream2.
+
+- Ported the Yaskawa Motoman GP7 from ROS 1 to ROS 2 with ros2_control and a Robotiq 2F-85 gripper. Per-link inertia comes from mesh volume, scaled to the real arm's 34 kg.
+- Forward kinematics from a hand-derived D-H table, verified against live Gazebo TF. That check caught three joint-convention mismatches, including a θ6 sign flip only visible in orientation.
+- Closed-form inverse kinematics by position/orientation decoupling, covering elbow, wrist-flip and shoulder branches, filtered by real joint limits and confirmed by FK round-trip and in Gazebo.
+- LSPB (trapezoidal-velocity) trajectories with all six joints paced to the slowest one, executed through the FollowJointTrajectory action.
+- Extensions: geometric Jacobian, singularity and manipulability analysis, a 20,000-sample workspace map, and a Moondream2 vision pipeline that picks boxes from plain-language descriptions.
+- Code: https://github.com/Lasan-Perera/6DoF-Robot-Manipulator-Simulation
+
+### Fully Analog Line Follower
+
+Stack: TCRT5000 x8, LM324 op-amps, L293D, 4-layer PCB.
+
+- Tracks a 3 cm white line on black with no microcontroller and no code — every stage is discrete analog electronics.
+- 8-sensor IR array with adjustable thresholds feeds a weighted-summation error signal.
+- Analog PD control: the proportional term corrects position error, the derivative term damps oscillation.
+- Fully analog PWM: a Schmitt-trigger/integrator triangular-wave generator compared against the control voltage.
+- 4-layer PCB with a dedicated ground plane and separated motor-power routing.
+- Code: https://github.com/Lasan-Perera/fully-analog-line-follower
+
+### Smart Infusion Pump Monitor (Finalist, Startup Spark 2.0 & Pitch Arena 2025)
+
+Stack: ESP32, Python (REST API), React.js, OLED + 7-segment display.
+
+- IR beam-interruption drop sensing, chosen after evaluating a vision-based approach against frame-rate, optics and MCU limits.
+- Interrupt-driven firmware: real-time drops-per-minute calculation, circular buffering, non-blocking three-state alarm (Normal / Warning / Critical).
+- IoT dashboard with live graphs and historical logging over Wi-Fi, aimed at resource-limited hospital settings.
+- Battery-backed via TP4056 charging, in a custom 3D-printed enclosure.
+- Code: https://github.com/Lasan-Perera/adaptive-gravity-based-infusion-pump
+
+### Multi-Task Autonomous Robot — SLRC 2026 (Champions)
+
+Stack: 4-DOF arm, AprilTag detection, colour sorting, wall navigation.
+
+- Complete hardware platform designed from scratch for the Sri Lanka Robotics Challenge 2026.
+- 4-DOF robotic arm with an onboard box-storage unit; detects and sorts boxes by colour, reads AprilTags for identification and task sequencing, navigates by wall-following.
+- Won the championship of Sri Lanka Robotics Challenge 2026, organised by the University of Moratuwa.
+
+### Multi-Task Autonomous Robot — SLRC 2025 (Finalists)
+
+Stack: 2-DOF arm, water storage and pumping arm, colour sorting, grid following.
+
+- Grabs, stores and sorts ping-pong balls by colour while following a grid and detecting walls.
+
+### Reconfigurable Mobile Robot
+
+Stack: ROS 2 Humble, ros2_control, Gazebo, Nav2 (planned).
+
+- Physically reconfigures between a 4-wheel stance and a compact 2-wheel differential-drive stance by folding an actuated wheel pair.
+- Each folding wheel is a two-joint kinematic chain — a hinge fold joint (0–90°) separate from the continuous spin joint.
+- A ROS 2 node sequences reconfiguration via ros2_control's switch_controller service.
+- Modular URDF/Xacro description and Gazebo physics built from scratch; SLAM + Nav2 in progress.
+- Code: https://github.com/Lasan-Perera/reconfigurable-mobile-robot
+
+### DropToPrint — 3D Printer WiFi Automation
+
+Stack: ESP32-S3, ESP-IDF, USB OTG (CDC-ACM VCP), custom SMD PCB.
+
+- Adds WiFi and automation to legacy, non-networked 3D printers. The ESP32-S3 talks to the printer's existing serial protocol over USB OTG.
+- Web UI for remote control, paired with a fully SMD, market-ready PCB design.
+
+### MazeRunner V1–V3 — Micromouse Robot (Champions, MazeMaster 2026)
+
+Stack: STM32F411CEU6, ICM-20602 IMU, encoder motors, custom PCB.
+
+- Three hardware generations built for speed, stability and accurate maze-solving: motor drivers, PCB, encoder motors and IMU.
+- Results: Champions, MazeMaster 2026; 1st runner-up, InnovMind 2026; 2nd runner-up, MicroMaze 2.0 and RoboFest 2025.
+
+### Project Phoenix — Cube Satellite (ongoing)
+
+- Stage 1 launches a high-altitude balloon into the stratosphere. Batch coordinator for the project and member of the Attitude Determination and Control Subsystem (ADCS) team.
+
+### Multi-Task Autonomous Robot (EN2533 Robot Design and Competition)
+
+Stack: Arduino Mega, NEMA 17 + DRV8825, TCS34725 colour sensor, C++.
+
+- Line following, maze solving, box handling, ramp climbing, barcode detection, ball pickup, wall following, arrow-based navigation and ball shooting.
+- Code: https://github.com/Lasan-Perera/EN2533_Team_MarshMello
+- Demo: https://youtu.be/oBLyfxPuTzA
+
+### Net-Warden — Network Manager (Finalist, HackVenture 1.0)
+
+Stack: Node.js, MySQL, Ubuntu.
+
+- Home/SOHO network manager that monitors per-device usage and throttles connections that exceed an allocated data limit, with a web interface.
+
+### Analog PID DC Motor Speed Controller (Team Neural Nexus)
+
+Stack: TL072 op-amps, IRLZ44N MOSFET, analog PID, frequency-to-voltage conversion.
+
+- Closed-loop DC motor speed control with no microcontroller — PID, PWM and feedback all built from op-amps and discrete power electronics.
+- Designed the sensing/feedback stage: a frequency-to-voltage converter with a precision rectifier turning encoder pulses into a proportional voltage.
+- Code: https://github.com/denethp/fully-analog-dc-motor-speed-controller
+
+## Awards & competitions
+
+- Champions — Sri Lanka Robotics Challenge 2026, University of Moratuwa (Apr 2026)
+- Champions — MazeMaster 2026 Micromouse, Uva Wellassa University (Jan 2026)
+- 1st Runner-up — InnovMind 2026 Micromouse, SLTC Research University (Mar 2026)
+- 2nd Runner-up — MicroMaze 2.0 Micromouse, Informatics Institute of Technology (Aug 2025)
+- 2nd Runner-up — RoboFest 2025 Micromouse, SLIIT (Sep 2025)
+- Finalists — Sri Lanka Robotics Challenge 2025, University of Moratuwa (Apr 2025)
+- Finalists — SLIOT 2026 Ideathon, University of Moratuwa (Mar 2026)
+- Finalists — Startup Spark 2.0 Ideathon, IESL (Aug 2025)
+- Finalists — Pitch Arena Ideathon, University of Ruhuna (Dec 2025)
+- Finalists — HackVenture 1.0 Ideathon, University of Kelaniya (Aug 2024)
+
+## Academic honours
+
+- Best Student of the Physical Science Section, Ananda College — C. M. Weerarathna Memorial Award (Aug 2023), P. De. S. Kularathna Memorial Award (Dec 2023), Jayantha Mallimarachchi Memorial Award (Dec 2023)
+- Honourable Mention, Sri Lanka Chemistry Olympiad — Institute of Chemistry Ceylon (Dec 2023)
+- Best Performing Competitor, Sapentia '21 Science Competition (Jun 2022)
+
+## Leadership & volunteering
+
+- Vice Chairman, MoraForesight 4.0 — IEEE Student Branch, University of Moratuwa (2026)
+- Logistics Committee Lead, IEEE Student Branch, University of Moratuwa (2025/2026)
+- Logistics Committee Lead, MoraForesight 3.0 — IEEE Student Branch, University of Moratuwa (2025)
+- Publicity Committee Member, IEEE Student Branch, University of Moratuwa (2024/2025)
+- Logistics Committee Member, MERCon 2024 — IEEE Student Branch, University of Moratuwa
+- Projects Committee Member, Old Anandian Engineers' Guild (2024/2025)
